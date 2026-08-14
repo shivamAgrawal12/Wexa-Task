@@ -1,11 +1,3 @@
-# Render Blueprint — https://render.com/docs/blueprint-spec
-# Deploy: push this repo to GitHub, then in Render choose
-# "New > Blueprint" and point it at the repo. Render reads this file
-# and provisions the service automatically.
-#
-# After the first deploy, set the three COGNODB_* values in the
-# Render dashboard (Environment tab) — they're marked sync:false so
-# they're never committed to the repo.
 services:
   - type: web
     name: depgraph-api
@@ -19,9 +11,7 @@ services:
       - key: PORT
         value: 4000
       - key: CLIENT_ORIGIN
-        sync: false # your deployed Netlify URL, e.g. https://depgraph.netlify.app
-        # accepts a comma-separated list, e.g.
-        # https://depgraph.netlify.app,http://localhost:5173
+        sync: false 
       - key: COGNODB_URI
         sync: false
       - key: COGNODB_USERNAME
