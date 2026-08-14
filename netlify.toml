@@ -1,6 +1,6 @@
 [build]
   base = "client"
-  command = "npm run build"
+  command = "npm install --include=dev && chmod +x node_modules/.bin/* && npm run build"
   publish = "dist"
 
 [[redirects]]
@@ -10,3 +10,5 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+
