@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #141f19;
+    background-image: radial-gradient(circle at 15% 10%, rgba(138, 174, 121, 0.07), transparent 42%),
+      radial-gradient(circle at 85% 70%, rgba(201, 125, 61, 0.06), transparent 46%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background-color: #8aae79;
+    color: #141f19;
+  }
+  :focus-visible {
+    outline: 2px solid #a9cb98;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-ink-light/70 border border-bone/10 rounded-lg backdrop-blur-sm;
+  }
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-[0.18em] text-moss/80 font-mono;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-moss text-ink px-4 py-2 text-sm font-semibold
+      hover:bg-moss-bright transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-md border border-bone/20 text-bone px-4 py-2 text-sm font-medium
+      hover:border-moss/50 hover:text-moss-bright transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .input-field {
+    @apply w-full rounded-md bg-ink border border-bone/15 px-3 py-2 text-sm text-bone placeholder:text-bone/30
+      focus:border-moss/60 outline-none transition-colors;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-mono uppercase tracking-wide;
+  }
+  .badge-severity-critical {
+    @apply bg-rust/25 text-rust-bright border border-rust/40;
+  }
+  .badge-severity-high {
+    @apply bg-rust/15 text-rust-bright border border-rust/30;
+  }
+  .badge-severity-medium {
+    @apply bg-root/10 text-root border border-root/30;
+  }
+  .badge-severity-low {
+    @apply bg-bone/10 text-bone/70 border border-bone/20;
+  }
+}

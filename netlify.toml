@@ -1,0 +1,20 @@
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+
+# React Router uses client-side routing (e.g. /packages/json-safe) — Netlify
+# needs to serve index.html for any path that isn't a real file, so the
+# router can take over instead of Netlify returning a 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# VITE_API_BASE_URL is read at build time by Vite (import.meta.env), so it
+# must also be set as a Netlify site environment variable (Site settings >
+# Environment variables) pointing at your deployed Render API, e.g.
+# https://depgraph-api.onrender.com/api — see README for the full walkthrough.
